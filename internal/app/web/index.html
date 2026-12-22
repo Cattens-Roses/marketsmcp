@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>marketsmcp</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<div class="login" id="login" hidden>
+  <form class="info" id="login-form">
+    <h1>marketsmcp</h1>
+    <label class="f"><span data-t="login.password"></span><input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="err" role="alert"></p>
+    <button class="btn" data-t="login.go"></button>
+    <p class="note" data-t="login.hint"></p>
+    <label class="f"><span data-t="lang"></span><select id="login-lang"></select></label>
+  </form>
+</div>
+<div class="app" id="app" hidden>
+<aside><div class="menu"><b>MARKETS</b><nav id="nav" data-label="nav.label"></nav></div></aside>
+<main>
+  <section class="hero"><canvas id="tun" aria-hidden="true"></canvas><div>
+    <button id="pow"><svg viewBox="0 0 240 240" aria-hidden="true">
+      <circle cx="120" cy="120" r="112" fill="#0b1440"/><g id="segs"></g>
+      <g class="bolt"><path d="M99 78a31 31 0 1 0 42 0"/><path d="M120 62v36"/></g>
+      <text id="pct" x="120" y="172" text-anchor="middle" fill="#fff" font-family="Unbounded,sans-serif" font-weight="700" font-size="25"></text></svg></button>
+    <div class="info"><h1 id="ttl"></h1><p id="log1" aria-live="polite"></p>
+      <div class="prog"><i id="bar"></i></div><p id="cnt"></p><button id="next"></button></div>
+  </div></section>
+  <div class="body">
+    <p class="err" id="banner" role="alert"></p>
+    <div class="top"><h2 id="name"></h2><button class="sw" id="tog" role="switch"><span></span><i></i></button></div>
+    <p class="why" id="why"></p>
+    <div class="cols"><section id="tool" data-label="tool.label"></section>
+      <div><h3 id="side-title"></h3><ul class="list stat" id="side"></ul>
+      <div class="hist"><h3 data-t="journal"></h3><ul class="list" id="hist"></ul></div></div></div>
+    <footer><p data-t="foot"></p><button class="btn alt" id="logout" data-t="logout"></button></footer>
+  </div>
+</main>
+</div>
+</body>
+</html>

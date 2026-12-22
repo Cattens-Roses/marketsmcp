@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="marketsmcp: one search, 19 marketplaces">
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="400" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="400" fill="#1733c4"/>
+    <g>
+      <circle cx="230" cy="200" r="900" fill="#2444dc"/>
+      <circle cx="230" cy="200" r="680" fill="#1733c4"/>
+      <circle cx="230" cy="200" r="500" fill="#2444dc"/>
+      <circle cx="230" cy="200" r="360" fill="#1733c4"/>
+      <circle cx="230" cy="200" r="250" fill="#2444dc"/>
+      <circle cx="230" cy="200" r="178" fill="#1733c4"/>
+    </g>
+    <circle cx="230" cy="200" r="140" fill="#0b1440"/>
+    <circle cx="230" cy="200" r="118" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width="11" stroke-linecap="round" pathLength="190" stroke-dasharray="5 5" transform="rotate(-90 230 200)"/>
+    <circle cx="230" cy="200" r="118" fill="none" stroke="#ffd21f" stroke-width="11" stroke-linecap="round" pathLength="190" stroke-dasharray="5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 200" transform="rotate(-90 230 200)"/>
+    <g fill="none" stroke="#ffd21f" stroke-width="14" stroke-linecap="round">
+      <path d="M200 165a46 46 0 1 0 60 0"/>
+      <path d="M230 140v52"/>
+    </g>
+    <g fill="#ffd21f">
+      <circle cx="418" cy="92" r="8"/><circle cx="452" cy="318" r="6"/><circle cx="60" cy="56" r="7"/><circle cx="84" cy="340" r="9"/><circle cx="1130" cy="70" r="7"/><circle cx="1080" cy="338" r="9"/>
+    </g>
+    <g font-family="Unbounded, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" fill="#ffffff">
+      <text x="490" y="190" font-size="82" font-weight="700" textLength="600" lengthAdjust="spacingAndGlyphs">marketsmcp</text>
+      <text x="494" y="248" font-size="30" font-weight="600" textLength="430" lengthAdjust="spacingAndGlyphs">One search, 19 marketplaces</text>
+    </g>
+  </g>
+</svg>

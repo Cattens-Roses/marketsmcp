@@ -1,0 +1,14 @@
+services:
+  marketsmcp:
+    build: .
+    ports:
+      - "8733:8733"
+    volumes:
+      - marketsmcp-data:/data
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  marketsmcp-data:

@@ -198,5 +198,12 @@
  "d.2dehands.be": "Belgische Kleinanzeigen, Preise in Euro. Auf Niederländisch suchen. Preisfilter nur pro Seite.",
  "m.pageonly": "{0}: Preisfilter und Sortierung gelten nur für diese Ergebnisseite, Sortieren nach Datum wirkt nicht.",
  "m.category": "die Suche ist zu allgemein, der Shop öffnete eine Kategorie statt Ergebnissen. Gib Marke und Modell an",
- "m.carmake": "Ohne Automarke trifft Otomoto evtl. nur einen Teil der Wörter. Ergänze sie, z. B. „volkswagen golf gti“."
+ "m.carmake": "Ohne Automarke trifft Otomoto evtl. nur einen Teil der Wörter. Ergänze sie, z. B. „volkswagen golf gti“.",
+ "e.update": "Versionsprüfung fehlgeschlagen: {0}",
+ "u.check": "Jetzt prüfen",
+ "u.checking": "Releases auf GitHub werden geprüft…",
+ "u.new": "Neue Version verfügbar: {0}.",
+ "u.ok": "Du hast die neueste Version.",
+ "u.dev": "Dieser Build ist kein Release. Neuestes Release: {0}.",
+ "u.open": "Release {0} ansehen"
 }

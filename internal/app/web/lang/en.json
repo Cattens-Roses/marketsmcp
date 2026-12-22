@@ -198,5 +198,12 @@
  "d.2dehands.be": "Belgian classifieds, prices in euro. Search in Dutch. The price filter covers one page only.",
  "m.pageonly": "{0}: price filters and sorting cover this page of results only, and sorting by date does nothing.",
  "m.category": "the query is too general and the shop opened a category instead of results. Give a brand and model",
- "m.carmake": "Without a car make Otomoto may match only some of the words. Add one, e.g. “volkswagen golf gti”."
+ "m.carmake": "Without a car make Otomoto may match only some of the words. Add one, e.g. “volkswagen golf gti”.",
+ "e.update": "Could not check for a new version: {0}",
+ "u.check": "Check now",
+ "u.checking": "Checking releases on GitHub…",
+ "u.new": "A new version is available: {0}.",
+ "u.ok": "You have the newest version.",
+ "u.dev": "This build is not a release. The newest release is {0}.",
+ "u.open": "See release {0}"
 }

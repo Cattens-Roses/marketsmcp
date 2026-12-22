@@ -198,5 +198,12 @@
  "d.2dehands.be": "Belgijskie ogłoszenia, ceny w euro. Szukaj po niderlandzku. Filtr ceny działa tylko w obrębie jednej strony.",
  "m.pageonly": "{0}: ceny i sortowanie dotyczą tylko tej strony wyników, a sortowanie po dacie nie działa.",
  "m.category": "zapytanie jest zbyt ogólne i sklep otworzył kategorię zamiast wyników. Podaj np. markę i model",
- "m.carmake": "Bez marki auta Otomoto może dopasować tylko część słów. Dodaj ją, np. „volkswagen golf gti”."
+ "m.carmake": "Bez marki auta Otomoto może dopasować tylko część słów. Dodaj ją, np. „volkswagen golf gti”.",
+ "e.update": "Nie udało się sprawdzić wersji: {0}",
+ "u.check": "Sprawdź teraz",
+ "u.checking": "Sprawdzam wydania na GitHubie…",
+ "u.new": "Jest nowa wersja: {0}.",
+ "u.ok": "Masz najnowszą wersję.",
+ "u.dev": "To kompilacja spoza wydań. Najnowsze wydanie: {0}.",
+ "u.open": "Zobacz wydanie {0}"
 }

@@ -57,17 +57,23 @@ func transport(proxy func() *url.URL) *http.Transport {
 	return t
 }
 
+// HTTPClient is for single requests outside the marketplaces. A nil proxy means
+// the same as in Options.
+func HTTPClient(proxy *url.URL) *http.Client {
+	t := transport(func() *url.URL { return proxy })
+	t.DisableKeepAlives = true
+	return &http.Client{Transport: t, Timeout: 15 * time.Second}
+}
+
 // CheckProxy reports whether a marketplace answers through the proxy. Any HTTP
 // status will do: this tests the connection, not the page.
 func CheckProxy(ctx context.Context, proxy *url.URL) error {
-	t := transport(func() *url.URL { return proxy })
-	defer t.CloseIdleConnections()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://www.olx.pl/robots.txt", nil)
 	if err != nil {
 		return err
 	}
 	req.Header.Set("User-Agent", UserAgent)
-	res, err := (&http.Client{Transport: t, Timeout: 15 * time.Second}).Do(req)
+	res, err := HTTPClient(proxy).Do(req)
 	if err != nil {
 		return err
 	}

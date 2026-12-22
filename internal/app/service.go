@@ -47,6 +47,7 @@ type Service struct {
 	providers []market.Provider
 	started   time.Time
 	log       *logger
+	updates   updates
 
 	mu    sync.Mutex
 	stats map[string]*providerStats
@@ -61,6 +62,7 @@ func NewService(cfg *Config) *Service {
 		log:       newLogger(cfg),
 		providers: market.All(),
 		started:   time.Now(),
+		updates:   updates{api: releasesAPI},
 		stats:     map[string]*providerStats{},
 		cache:     map[string]cached{},
 	}

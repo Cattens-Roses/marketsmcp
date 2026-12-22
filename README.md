@@ -39,7 +39,7 @@ docker logs marketsmcp   # shows the panel password, once
 ```
 
 To update, pull again, remove the container with `docker rm -f marketsmcp` and repeat the `docker run` line.
-Your settings stay in the `marketsmcp-data` volume.
+Your settings stay in the `marketsmcp-data` volume. `latest` is the newest release; `edge` follows the `main` branch.
 
 **Docker Compose**: the same image with a read-only file system and no extra privileges
 
@@ -51,7 +51,8 @@ docker compose up -d             # add --build to build it from source instead
 docker compose logs marketsmcp   # shows the panel password, once
 ```
 
-**From source** (Go 1.26+)
+**Without Docker**: download a program for Linux, Windows or macOS from
+[Releases](https://github.com/Cattens-Roses/marketsmcp/releases/latest) and run it, or build it with Go 1.26+:
 
 ```sh
 git clone https://github.com/Cattens-Roses/marketsmcp
@@ -145,6 +146,7 @@ Available in English, Polish, German and Ukrainian.
 - **Network**: request pacing, time limit, and one HTTP, HTTPS or SOCKS5 proxy with a connection test.
 - **Results**: default count, words to exclude, hiding sponsored offers, cache time.
 - **Logs**: filter, search and download; optionally kept in `marketsmcp.log` (two files of about 5 MB).
+- **Version**: shows the running version and whether GitHub has a newer release.
 - **Access**: session length and panel password.
 
 ## Configuration
@@ -183,6 +185,8 @@ docker compose up -d
 - **Otomoto** needs the car make to match every word: "audi a4", not "a4 avant".
 - **Thomann** opens a category for general words such as "guitar" and refuses quick bursts of requests.
 - **AliExpress** product pages give only a title and photo; searches do include prices and ratings.
+- **Update check.** Opening Settings asks the GitHub API for the newest release, at most every 6 hours and through
+  your proxy if one is set. Nothing is installed automatically.
 - **Fonts** in the panel come from Google Fonts; offline it uses system ones.
 - **stdio** processes keep their own logs, which reach only the log file.
 

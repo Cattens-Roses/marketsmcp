@@ -9,8 +9,8 @@ import (
 	"marketsmcp/internal/market"
 )
 
-// Version is replaced in release builds.
-var Version = "0.1.0"
+// Version is set by release builds.
+var Version = "dev"
 
 const instructions = `Searches classified-ad sites (OLX, Allegro Lokalnie, Sprzedajemy.pl, Kleinanzeigen, Marktplaats, 2dehands) for mostly used goods, shops (Amazon, Empik, Proshop for computers, Kamami for electronic parts, Thomann for music gear, AliExpress) for mostly new ones, and Otomoto for cars (otomoto.pl) and car parts (otomoto.pl/czesci).
 Use search_listings first, then get_listing for the full description of promising ads.

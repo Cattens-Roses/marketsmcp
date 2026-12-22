@@ -180,6 +180,20 @@ function connectTool(){
 }
 const check=(label,name,checked)=>el('label',{className:'check'},el('input',{type:'checkbox',name,checked}),label);
 const pick=(label,name,options,value)=>{const sel=el('select',{name},...options.map(([v,n])=>el('option',{value:v,textContent:n,selected:v===value})));return el('label',{className:'f wide'},label,sel)};
+/* Wersja: serwer pyta GitHuba o najnowsze wydanie i pamięta odpowiedź przez kilka godzin. */
+function versionBox(){
+  const out=el('p',{className:'note',role:'status'}),err=el('p',{className:'err',role:'alert'}),btn=el('button',{className:'btn alt',type:'button',textContent:tr('u.check')});
+  const link=el('a',{className:'btn',target:'_blank',rel:'noopener noreferrer',hidden:true});
+  const check=fresh=>run(btn,err,async()=>{
+    out.textContent=tr('u.checking');link.hidden=true;
+    try{
+      const u=await api('update',{fresh}),v=u.latest.replace(/^v/,'');
+      out.textContent=u.status==='new'?tr('u.new',v):u.status==='dev'?tr('u.dev',v):tr('u.ok');
+      link.textContent=tr('u.open',v);link.href=u.url;link.hidden=u.status==='ok';
+    }catch(e){out.textContent='';throw e}});
+  btn.onclick=()=>check(true);check(false);
+  return [el('h3',{textContent:tr('side.version')}),el('p',{className:'ver',textContent:'marketsmcp '+S.version}),out,el('div',{className:'row'},link,btn),err];
+}
 function settingsTool(){
   const o=S.options;
   /* Każdy formularz zapisuje tylko swoje pola i ma własny komunikat. */
@@ -195,6 +209,7 @@ function settingsTool(){
   const side=(label,fn)=>{const b=el('button',{className:'btn alt',type:'button',textContent:label});b.onclick=()=>b.form.act(b,()=>fn(b.form));return b};
   return [
     el('h3',{textContent:tr('lang')}),el('label',{className:'f'},langSelect(el('select',{ariaLabel:tr('lang')}))),
+    ...versionBox(),
     ...form(tr('v.search'),[el('div',{className:'fields'},number(tr('o.cache'),'cache_seconds',0,86400),number(tr('o.limit'),'default_limit',1,60),
         field(tr('o.exclude'),{name:'exclude_words',value:o.exclude_words.join(', '),placeholder:tr('o.exclude.example'),autocomplete:'off'},true)),check(tr('o.promoted'),'hide_promoted',o.hide_promoted)],
       tr('save'),f=>put({cache_seconds:Number(f.cache_seconds.value),default_limit:Number(f.default_limit.value),exclude_words:f.exclude_words.value.split(','),hide_promoted:f.hide_promoted.checked}),

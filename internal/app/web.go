@@ -69,6 +69,7 @@ func (s *Service) Handler() http.Handler {
 	private("POST /api/cache/clear", func(rw http.ResponseWriter, _ *http.Request) { s.clearCache(); reply(rw, struct{}{}) })
 	private("POST /api/search", w.trySearch)
 	private("POST /api/proxy/test", w.testProxy)
+	private("POST /api/update", w.update)
 	private("GET /api/logs", w.logs)
 	private("GET /api/logs/download", w.downloadLogs)
 	private("POST /api/logs/clear", w.clearLogs)
@@ -322,6 +323,20 @@ func (w *web) testProxy(rw http.ResponseWriter, r *http.Request) {
 		return
 	}
 	reply(rw, map[string]int64{"ms": time.Since(start).Milliseconds()})
+}
+
+// update tells whether a newer release exists.
+func (w *web) update(rw http.ResponseWriter, r *http.Request) {
+	in, ok := read[struct{ Fresh bool }](rw, r)
+	if !ok {
+		return
+	}
+	u, err := w.checkUpdate(r.Context(), in.Fresh)
+	if err != nil {
+		fail(rw, http.StatusBadGateway, "update", err.Error())
+		return
+	}
+	reply(rw, u)
 }
 
 func (w *web) logs(rw http.ResponseWriter, _ *http.Request) {

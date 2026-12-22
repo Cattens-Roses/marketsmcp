@@ -1,5 +1,6 @@
 services:
   marketsmcp:
+    image: ghcr.io/cattens-roses/marketsmcp:latest
     build: .
     ports:
       - "8733:8733"

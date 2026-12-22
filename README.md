@@ -30,18 +30,32 @@ and the rest at once, reads the promising ads and compares them.
 
 ## Quick start
 
-**Docker**
+**Docker**: the ready-made image, for amd64 and arm64
+
+```sh
+docker pull ghcr.io/cattens-roses/marketsmcp:latest
+docker run -d --name marketsmcp --restart unless-stopped -p 8733:8733 -v marketsmcp-data:/data ghcr.io/cattens-roses/marketsmcp:latest
+docker logs marketsmcp   # shows the panel password, once
+```
+
+To update, pull again, remove the container with `docker rm -f marketsmcp` and repeat the `docker run` line.
+Your settings stay in the `marketsmcp-data` volume.
+
+**Docker Compose**: the same image with a read-only file system and no extra privileges
 
 ```sh
 git clone https://github.com/Cattens-Roses/marketsmcp
 cd marketsmcp
-docker compose up -d --build
+docker compose pull
+docker compose up -d             # add --build to build it from source instead
 docker compose logs marketsmcp   # shows the panel password, once
 ```
 
 **From source** (Go 1.26+)
 
 ```sh
+git clone https://github.com/Cattens-Roses/marketsmcp
+cd marketsmcp
 go build -o bin/ .
 ./bin/marketsmcp
 ```
@@ -49,7 +63,7 @@ go build -o bin/ .
 Then open <http://localhost:8733> and log in with the printed password.
 
 > [!IMPORTANT]
-> Compose publishes the port on your whole network; run directly, the server listens on this machine only.
+> Docker publishes the port on your whole network; run without it, the server listens on this machine only.
 > Traffic is plain HTTP, so put a TLS reverse proxy in front on any network you do not trust.
 
 ## Connect your AI
@@ -142,7 +156,15 @@ Available in English, Polish, German and Ukrainian.
 | `-stdio` | | | Speak MCP on stdin/stdout |
 | `-reset-password` | | | Print a new panel password and exit |
 
-Lost the password? Stop the server and run it once with `-reset-password`. In Docker:
+Lost the password? Stop the server and run it once with `-reset-password`. With `docker run`:
+
+```sh
+docker stop marketsmcp
+docker run --rm -v marketsmcp-data:/data ghcr.io/cattens-roses/marketsmcp:latest -reset-password
+docker start marketsmcp
+```
+
+With Compose:
 
 ```sh
 docker compose stop

@@ -10,7 +10,7 @@ A self-hosted MCP server that searches 19 marketplaces and shops, with a web pan
 ![Go 1.26](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP_%2B_stdio-1733c4)
 
-[Quick start](#quick-start) · [Connect your AI](#connect-your-ai) · [Marketplaces](#marketplaces) · [Panel](#the-panel) · [Good to know](#good-to-know)
+[Quick start](#quick-start) · [Connect your AI](#connect-your-ai) · [Marketplaces](#marketplaces) · [Panel](#the-panel) · [Add a shop](#add-your-favourite-shop) · [Good to know](#good-to-know)
 
 </div>
 
@@ -120,6 +120,8 @@ flowchart LR
 "One page at a time" means the server filters and sorts only the page of results it received.
 Results carry a note saying so.
 
+**Is your favourite shop missing?** [Add it with a pull request](#add-your-favourite-shop), from any country.
+
 ## The panel
 
 Available in English, Polish, German and Ukrainian.
@@ -177,6 +179,26 @@ This project does not disguise itself as a browser or work around such checks.
 
 </details>
 
+## Add your favourite shop
+
+Pull requests with new marketplaces are very welcome: local classifieds, niche shops, any country.
+One shop is usually one small Go type, with no network code to write.
+
+1. **Check that the site allows it.** Its robots.txt must not disallow the search and offer pages, and they must
+   load for a plain HTTP client. The [list of unsupported shops](#good-to-know) may save you some time.
+2. **Implement `Provider`** in `internal/market`: build the search URL, then parse the results and the offer
+   page. `proshop` in [`more.go`](internal/market/more.go) is a good one to copy.
+3. **Register it** in `All()` in [`market.go`](internal/market/market.go).
+4. **Describe it** for the panel: a `d.<id>` text in each file in `internal/app/web/lang`. Not fluent in all four?
+   Say so in the pull request.
+5. **Test it**: add short HTML samples to [`more_test.go`](internal/market/more_test.go), then run the tests below,
+   including the live one.
+
+When a page looks unfamiliar, return `errFormat` rather than an empty result, so the AI never mistakes a broken
+parser for "nothing found". Code that gets around CAPTCHAs, bot checks or robots.txt will not be merged.
+
+Not a programmer? [Open an issue](https://github.com/Cattens-Roses/marketsmcp/issues/new) with a link to the shop.
+
 ## Development
 
 ```sh
@@ -184,7 +206,6 @@ go test ./...
 MARKETSMCP_LIVE=1 go test -count=1 -run Live -v ./internal/market   # contacts the real sites
 ```
 
-- **New marketplace**: implement `Provider` in `internal/market` and add it to `All()`.
 - **New language**: translate a copy of `internal/app/web/lang/en.json` and add its code to `LANGS` in
   `internal/app/web/app.js`. Tests catch missing texts.
 - **New release**: push a tag such as `v0.2.0`. Workflows publish binaries for Linux, Windows and macOS, and an

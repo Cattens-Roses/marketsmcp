@@ -7,6 +7,7 @@ A self-hosted MCP server that searches 19 marketplaces and shops, with a web pan
 
 [![CI](https://github.com/Cattens-Roses/marketsmcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Cattens-Roses/marketsmcp/actions/workflows/ci.yml)
 [![Docker](https://github.com/Cattens-Roses/marketsmcp/actions/workflows/docker.yml/badge.svg)](https://github.com/Cattens-Roses/marketsmcp/actions/workflows/docker.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-ffd21f)](LICENSE)
 ![Go 1.26](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP_%2B_stdio-1733c4)
 
@@ -211,7 +212,9 @@ MARKETSMCP_LIVE=1 go test -count=1 -run Live -v ./internal/market   # contacts t
 - **New release**: push a tag such as `v0.2.0`. Workflows publish binaries for Linux, Windows and macOS, and an
   image for amd64 and arm64 at `ghcr.io/cattens-roses/marketsmcp`.
 
-## Credits
+## License and credits
+
+[MIT](LICENSE). Contributions are accepted under the same license.
 
 The OLX part is adapted from [olx-mcp](https://github.com/l-margiela/olx-mcp) by Łukasz Margiela (MIT);
 see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -14,7 +14,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /out/marketsmcp /marketsmcp
 COPY --from=build --chown=nonroot:nonroot /out/data /data
-COPY THIRD_PARTY_NOTICES.md /
+COPY LICENSE THIRD_PARTY_NOTICES.md /
 ENV MARKETSMCP_ADDR=0.0.0.0:8733 MARKETSMCP_DATA=/data
 EXPOSE 8733
 VOLUME /data

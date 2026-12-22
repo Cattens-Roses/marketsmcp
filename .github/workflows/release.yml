@@ -26,7 +26,7 @@ jobs:
               -ldflags="-s -w -X marketsmcp/internal/app.Version=${GITHUB_REF_NAME#v}" \
               -o "dist/marketsmcp_${os}_${arch}${ext}" .
           done
-          cp THIRD_PARTY_NOTICES.md dist/
+          cp LICENSE THIRD_PARTY_NOTICES.md dist/
           cd dist && sha256sum marketsmcp_* > checksums.txt
       - name: Publish
         env:
